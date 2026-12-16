@@ -1,0 +1,9 @@
+{
+  "name": "@triage/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.10.0"
+  }
+}

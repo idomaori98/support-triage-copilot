@@ -1,0 +1,101 @@
+# Index of project features. Update whenever a feature's status, files or tests change.
+# status: planned | in_progress | done
+features:
+  - id: project-skeleton
+    stage: 0
+    status: in_progress   # waiting for API keys to run the live smoke test
+    files: [package.json, server/src/config.js, server/scripts/smoke.js, .env.example]
+    tests: []
+    docs: [docs/overview.md, docs/architecture.md, docs/setup.md]
+
+  - id: baseline-triage
+    stage: 1
+    status: planned
+    requirement: "Assignment 1: prompt + output schema, validation, invalid-output fallback"
+    files: []
+    tests: []
+    docs: []
+
+  - id: kb-indexing
+    stage: 2
+    status: planned
+    requirement: "Assignment 2: embed knowledge-base sections into a vector DB"
+    files: []
+    tests: []
+    docs: []
+
+  - id: rag-triage
+    stage: 3
+    status: planned
+    requirement: "Assignment 2: retrieval, citation validation, superseded policies"
+    files: []
+    tests: []
+    docs: []
+
+  - id: mcp-account-lookup
+    stage: 4
+    status: planned
+    requirement: "Assignment 3: read-only MCP lookup, unknown ID, timeout"
+    files: []
+    tests: []
+    docs: []
+
+  - id: agent-loop
+    stage: 5
+    status: planned
+    requirement: "Assignment 3 (optional path): tool-calling loop with step limit and fallback"
+    files: []
+    tests: []
+    docs: []
+
+  - id: tracker-approval
+    stage: 6
+    status: planned
+    requirement: "Assignment 4: approve/reject, local ticket storage, no duplicates"
+    files: []
+    tests: []
+    docs: []
+
+  - id: http-api
+    stage: 7
+    status: planned
+    files: []
+    tests: []
+    docs: []
+
+  - id: evaluation
+    stage: 8
+    status: planned
+    requirement: "Assignment: baseline vs RAG on 8 cases, median latency, failure diagnosis and rerun"
+    files: []
+    tests: []
+    docs: []
+
+  - id: web-ui
+    stage: 9
+    status: planned
+    files: []
+    tests: []
+    docs: []
+
+  - id: skills
+    stage: 10
+    status: planned
+    files: []
+    tests: []
+    docs: []
+
+  - id: memory
+    stage: 11
+    status: planned
+    files: []
+    tests: []
+    docs: []
+
+  - id: submission
+    stage: 12
+    status: planned
+    requirement: "Assignment: README with setup/run/demo commands, one-page engineering note"
+    files: []
+    tests: []
+    docs: []
