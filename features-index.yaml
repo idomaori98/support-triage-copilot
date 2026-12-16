@@ -3,7 +3,7 @@
 features:
   - id: project-skeleton
     stage: 0
-    status: in_progress   # waiting for API keys to run the live smoke test
+    status: done
     files: [package.json, server/src/config.js, server/scripts/smoke.js, .env.example]
     tests: []
     docs: [docs/overview.md, docs/architecture.md, docs/setup.md]

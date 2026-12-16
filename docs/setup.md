@@ -20,7 +20,7 @@
    ```bash
    npm run smoke
    ```
-4. Set `GEMINI_MODEL` in `.env` to a model from that list and run `npm run smoke` again to confirm it answers.
+4. `GEMINI_MODEL` defaults to `gemini-3.5-flash` in `.env.example`. If you change it, run `npm run smoke` again: a listed model can still be blocked or have no free-tier quota.
 
 ## Notes
 
