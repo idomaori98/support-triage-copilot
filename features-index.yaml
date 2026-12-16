@@ -10,11 +10,11 @@ features:
 
   - id: baseline-triage
     stage: 1
-    status: planned
+    status: in_progress
     requirement: "Assignment 1: prompt + output schema, validation, invalid-output fallback"
-    files: []
-    tests: []
-    docs: []
+    files: [server/src/triage/schema.js]
+    tests: [server/test/schema.test.js]
+    docs: [docs/output-schema.md]
 
   - id: kb-indexing
     stage: 2
