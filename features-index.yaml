@@ -34,11 +34,11 @@ features:
 
   - id: mcp-account-lookup
     stage: 4
-    status: planned
+    status: in_progress
     requirement: "Assignment 3: read-only MCP lookup, unknown ID, timeout"
-    files: []
-    tests: []
-    docs: []
+    files: [mcp-server/src/server.js, mcp-server/src/index.js, mcp-server/src/demo.js]
+    tests: [mcp-server/test/server.test.js]
+    docs: [docs/mcp-account-lookup.md]
 
   - id: agent-loop
     stage: 5
