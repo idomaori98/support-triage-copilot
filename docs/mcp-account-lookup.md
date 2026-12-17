@@ -26,4 +26,21 @@ Set `MOCK_LOOKUP_DELAY_MS` to make the lookup answer slowly (for timeout handlin
 npm run mcp-demo -- A104
 ```
 
+## Client
+
+`lookupAccount(accountId)` in `server/src/mcp/client.js` starts the server, calls the tool and stops the server. It never throws for lookup problems:
+
+| `outcome` | Meaning |
+| --- | --- |
+| `found` | `account` holds the record |
+| `not_found` | The service answered: there is no such account |
+| `timeout` | No answer within `config.mcp.timeoutMs` (5s), including server startup |
+| `error` | The server could not start, or answered with something unexpected |
+
+```bash
+npm run lookup -- A104
+```
+
+Tests: `server/test/mcp-client.test.js` (starts the real server, no network).
+
 Not connected to triage yet.

@@ -36,8 +36,8 @@ features:
     stage: 4
     status: in_progress
     requirement: "Assignment 3: read-only MCP lookup, unknown ID, timeout"
-    files: [mcp-server/src/server.js, mcp-server/src/index.js, mcp-server/src/demo.js]
-    tests: [mcp-server/test/server.test.js]
+    files: [mcp-server/src/server.js, mcp-server/src/index.js, mcp-server/src/demo.js, server/src/mcp/client.js, server/src/cli/lookup.js]
+    tests: [mcp-server/test/server.test.js, server/test/mcp-client.test.js]
     docs: [docs/mcp-account-lookup.md]
 
   - id: agent-loop

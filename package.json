@@ -17,7 +17,8 @@
     "triage": "node server/src/cli/triage.js",
     "index-kb": "node server/src/cli/index-kb.js",
     "search": "node server/src/cli/search.js",
-    "mcp-demo": "node mcp-server/src/demo.js"
+    "mcp-demo": "node mcp-server/src/demo.js",
+    "lookup": "node server/src/cli/lookup.js"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

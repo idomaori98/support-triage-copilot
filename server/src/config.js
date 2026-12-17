@@ -27,6 +27,9 @@ export const config = {
   rag: {
     topK: 5,
   },
+  mcp: {
+    timeoutMs: 5_000,
+  },
   paths: {
     knowledgeBase: path.join(ROOT_DIR, 'case-pack/knowledge-base'),
     accounts: path.join(ROOT_DIR, 'case-pack/mock/accounts.json'),
