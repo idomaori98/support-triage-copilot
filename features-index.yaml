@@ -12,9 +12,9 @@ features:
     stage: 1
     status: in_progress
     requirement: "Assignment 1: prompt + output schema, validation, invalid-output fallback"
-    files: [server/src/triage/schema.js, server/src/llm/gemini.js]
-    tests: [server/test/schema.test.js, server/test/gemini.test.js]
-    docs: [docs/output-schema.md, docs/llm-client.md]
+    files: [server/src/triage/schema.js, server/src/llm/gemini.js, server/src/triage/prompts.js]
+    tests: [server/test/schema.test.js, server/test/gemini.test.js, server/test/prompts.test.js]
+    docs: [docs/output-schema.md, docs/llm-client.md, docs/prompts.md]
 
   - id: kb-indexing
     stage: 2

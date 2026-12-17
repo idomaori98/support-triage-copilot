@@ -26,6 +26,7 @@ describe('generateJson', () => {
       systemInstruction: 'rules',
       responseMimeType: 'application/json',
       responseJsonSchema: schema,
+      thinkingConfig: { thinkingLevel: 'LOW' },
     });
   });
 

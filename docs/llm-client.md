@@ -19,7 +19,9 @@ const { text, attempts, latencyMs } = await llm.generateJson({ prompt, system, s
 | Any other error (400, 401, 404, ...) | Not retried |
 | Final failure | Throws `LlmError` with `attempts` and the original error as `cause` |
 
-Each attempt times out after 30s. `latencyMs` covers all attempts and the waits between them.
+Each attempt times out after 90s. The model runs with `thinkingLevel: LOW`: on the free tier the default level took about 80s per ticket, `LOW` about 40s.
+
+ `latencyMs` covers all attempts and the waits between them.
 
 ## Testing
 

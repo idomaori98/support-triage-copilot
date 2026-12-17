@@ -20,7 +20,9 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export function createLlm({
   client = new GoogleGenAI({ apiKey: config.gemini.apiKey }),
   model = config.gemini.model,
-  timeoutMs = 30_000,
+  timeoutMs = 90_000,
+  // Higher levels roughly double the latency on this task.
+  thinkingLevel = 'LOW',
   maxAttempts = 3,
   baseDelayMs = 1_000,
   sleep = wait,
@@ -41,6 +43,7 @@ export function createLlm({
             systemInstruction: system,
             responseMimeType: 'application/json',
             responseJsonSchema: schema,
+            thinkingConfig: { thinkingLevel },
             abortSignal: AbortSignal.timeout(timeoutMs),
           },
         });
