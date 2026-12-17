@@ -26,11 +26,11 @@ features:
 
   - id: rag-triage
     stage: 3
-    status: planned
+    status: in_progress
     requirement: "Assignment 2: retrieval, citation validation, superseded policies"
-    files: []
-    tests: []
-    docs: []
+    files: [server/src/rag/retrieve.js, server/src/cli/search.js]
+    tests: [server/test/retrieve.test.js]
+    docs: [docs/retrieval.md]
 
   - id: mcp-account-lookup
     stage: 4

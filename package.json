@@ -15,7 +15,8 @@
     "smoke": "node server/scripts/smoke.js",
     "test": "vitest run",
     "triage": "node server/src/cli/triage.js",
-    "index-kb": "node server/src/cli/index-kb.js"
+    "index-kb": "node server/src/cli/index-kb.js",
+    "search": "node server/src/cli/search.js"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

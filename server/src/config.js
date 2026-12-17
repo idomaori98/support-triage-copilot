@@ -24,6 +24,9 @@ export const config = {
     url: env('SUPABASE_URL').replace(/\/+$/, ''),
     key: env('SUPABASE_SERVICE_ROLE_KEY'),
   },
+  rag: {
+    topK: 5,
+  },
   paths: {
     knowledgeBase: path.join(ROOT_DIR, 'case-pack/knowledge-base'),
     accounts: path.join(ROOT_DIR, 'case-pack/mock/accounts.json'),
