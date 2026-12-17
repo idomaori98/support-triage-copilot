@@ -13,7 +13,8 @@
   ],
   "scripts": {
     "smoke": "node server/scripts/smoke.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "triage": "node server/src/cli/triage.js"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

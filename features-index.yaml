@@ -10,11 +10,11 @@ features:
 
   - id: baseline-triage
     stage: 1
-    status: in_progress
+    status: done
     requirement: "Assignment 1: prompt + output schema, validation, invalid-output fallback"
-    files: [server/src/triage/schema.js, server/src/llm/gemini.js, server/src/triage/prompts.js, server/src/triage/generate.js, server/src/triage/baseline.js]
-    tests: [server/test/schema.test.js, server/test/gemini.test.js, server/test/prompts.test.js, server/test/generate.test.js]
-    docs: [docs/output-schema.md, docs/llm-client.md, docs/prompts.md, docs/validation-and-fallback.md]
+    files: [server/src/triage/schema.js, server/src/llm/gemini.js, server/src/triage/prompts.js, server/src/triage/generate.js, server/src/triage/baseline.js, server/src/cli/]
+    tests: [server/test/schema.test.js, server/test/gemini.test.js, server/test/prompts.test.js, server/test/generate.test.js, server/test/args.test.js]
+    docs: [docs/output-schema.md, docs/llm-client.md, docs/prompts.md, docs/validation-and-fallback.md, docs/cli.md]
 
   - id: kb-indexing
     stage: 2
