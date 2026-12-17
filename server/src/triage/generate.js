@@ -33,8 +33,11 @@ Return a corrected answer.`;
 /**
  * Gets a validated triage result from the model. Invalid output gets one repair attempt.
  * Never throws for model failures: returns { ok: false, error } so callers must handle them.
+ *
+ * `check(result)` can add rules beyond the schema by returning a list of problems. They get the same
+ * repair attempt. If they still fail, the schema-valid answer is returned as `rejected`.
  */
-export async function generateTriage({ llm, system, prompt, maxRepairs = 1 }) {
+export async function generateTriage({ llm, system, prompt, maxRepairs = 1, check = () => [] }) {
   const startedAt = Date.now();
   let currentPrompt = prompt;
 
@@ -51,13 +54,15 @@ export async function generateTriage({ llm, system, prompt, maxRepairs = 1 }) {
       };
     }
 
-    const { result, problems } = parseTriage(text);
+    const parsed = parseTriage(text);
+    const problems = parsed.result ? check(parsed.result) : parsed.problems;
     const meta = { repairs, latencyMs: Date.now() - startedAt };
-    if (result) return { ok: true, result, meta };
+    if (problems.length === 0) return { ok: true, result: parsed.result, meta };
     if (repairs >= maxRepairs) {
       return {
         ok: false,
         error: { code: 'invalid_output', message: 'The model did not return a valid triage result.', details: problems },
+        ...(parsed.result && { rejected: parsed.result }),
         meta,
       };
     }

@@ -20,6 +20,10 @@ if (outcome.meta.retrieved?.length) {
   console.log();
 }
 
+if (outcome.meta.removedCitations?.length) {
+  console.log(`Warning: removed citations that were not retrieved: ${outcome.meta.removedCitations.join(', ')}\n`);
+}
+
 if (outcome.ok) {
   console.log(JSON.stringify(outcome.result, null, 2));
   console.log(`\n${seconds}s, repairs: ${outcome.meta.repairs}`);

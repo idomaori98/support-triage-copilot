@@ -10,6 +10,6 @@ The result's `meta.retrieved` lists the section IDs and similarity scores. `meta
 
 If the search fails, the outcome is `{ ok: false, error: { code: 'retrieval_failed' } }` and the model is not called.
 
-`evidence_ids` are not yet checked against `meta.retrieved`.
+`evidence_ids` are checked against the retrieved sections: see [citation-validation.md](citation-validation.md).
 
 Tests: `server/test/rag.test.js` (no network).
