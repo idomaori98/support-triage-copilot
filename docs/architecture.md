@@ -1,6 +1,6 @@
 # Architecture
 
-This is the target design. What is already built is tracked in [`features-index.yaml`](../features-index.yaml). Currently only the skeleton, config and smoke test exist.
+This is the target design. What is already built is tracked in [`features-index.yaml`](../features-index.yaml).
 
 ## Components
 

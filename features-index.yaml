@@ -18,11 +18,11 @@ features:
 
   - id: kb-indexing
     stage: 2
-    status: in_progress
+    status: done
     requirement: "Assignment 2: embed knowledge-base sections into a vector DB"
-    files: [server/src/rag/ingest.js, supabase/migrations/001_kb_sections.sql]
-    tests: [server/test/ingest.test.js]
-    docs: [docs/knowledge-base-ingestion.md, docs/vector-db-supabase.md]
+    files: [server/src/rag/ingest.js, server/src/rag/index-kb.js, server/src/rag/supabase.js, server/src/cli/index-kb.js, server/src/llm/gemini.js, supabase/migrations/001_kb_sections.sql]
+    tests: [server/test/ingest.test.js, server/test/index-kb.test.js]
+    docs: [docs/knowledge-base-ingestion.md, docs/vector-db-supabase.md, docs/embeddings.md]
 
   - id: rag-triage
     stage: 3
