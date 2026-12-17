@@ -18,11 +18,11 @@ features:
 
   - id: kb-indexing
     stage: 2
-    status: planned
+    status: in_progress
     requirement: "Assignment 2: embed knowledge-base sections into a vector DB"
-    files: []
-    tests: []
-    docs: []
+    files: [server/src/rag/ingest.js]
+    tests: [server/test/ingest.test.js]
+    docs: [docs/knowledge-base-ingestion.md]
 
   - id: rag-triage
     stage: 3
