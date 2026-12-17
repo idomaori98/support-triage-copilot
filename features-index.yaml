@@ -20,9 +20,9 @@ features:
     stage: 2
     status: in_progress
     requirement: "Assignment 2: embed knowledge-base sections into a vector DB"
-    files: [server/src/rag/ingest.js]
+    files: [server/src/rag/ingest.js, supabase/migrations/001_kb_sections.sql]
     tests: [server/test/ingest.test.js]
-    docs: [docs/knowledge-base-ingestion.md]
+    docs: [docs/knowledge-base-ingestion.md, docs/vector-db-supabase.md]
 
   - id: rag-triage
     stage: 3
