@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { readTicket } from '../src/cli/args.js';
+import { readArgs } from '../src/cli/args.js';
 
-describe('readTicket', () => {
+describe('readArgs', () => {
   it('returns free text', () => {
-    expect(readTicket(['Export', 'is stuck'])).toBe('Export is stuck');
+    expect(readArgs(['Export', 'is stuck'])).toEqual({ ticket: 'Export is stuck', rag: false });
   });
 
   it('returns only the ticket text of a development case', () => {
-    expect(readTicket(['--case', 'd4'])).toBe('My CSV upload fails with IMPORT_101.');
+    expect(readArgs(['--case', 'd4'])).toEqual({ ticket: 'My CSV upload fails with IMPORT_101.', rag: false });
+  });
+
+  it('selects the RAG variant with --rag', () => {
+    expect(readArgs(['--case', 'd4', '--rag']).rag).toBe(true);
   });
 
   it.each([
@@ -15,6 +19,6 @@ describe('readTicket', () => {
     ['an unknown case', ['--case', 'D99'], /Unknown case/],
     ['both text and a case', ['--case', 'D4', 'hello'], /not both/],
   ])('rejects %s', (_name, argv, message) => {
-    expect(() => readTicket(argv)).toThrow(message);
+    expect(() => readArgs(argv)).toThrow(message);
   });
 });

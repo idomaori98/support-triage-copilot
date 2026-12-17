@@ -33,3 +33,20 @@ You receive one customer support ticket and decide what should happen next.
 export function buildTicketPrompt(ticket) {
   return `<ticket>\n${ticket}\n</ticket>`;
 }
+
+export function buildRagPrompt(ticket, sections) {
+  const context = sections
+    .map(({ sectionId, title, content }) => `<section id="${sectionId}" title="${title}">\n${content}\n</section>`)
+    .join('\n\n');
+
+  return `These knowledge-base sections were found by searching with the ticket text.
+Search always returns the closest sections, so some or all of them may be irrelevant.
+Use only the ones that actually apply to this ticket, and cite their IDs in evidence_ids.
+If none of them covers the ticket, treat it as missing knowledge.
+
+<knowledge_base>
+${context}
+</knowledge_base>
+
+${buildTicketPrompt(ticket)}`;
+}

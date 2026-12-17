@@ -1,17 +1,24 @@
 import { triageBaseline } from '../triage/baseline.js';
-import { readTicket, USAGE } from './args.js';
+import { triageRag } from '../triage/rag.js';
+import { readArgs, USAGE } from './args.js';
 
-let ticket;
+let ticket, rag;
 try {
-  ticket = readTicket(process.argv.slice(2));
+  ({ ticket, rag } = readArgs(process.argv.slice(2)));
 } catch (err) {
   console.error(`${err.message}\n\n${USAGE}`);
   process.exit(2);
 }
 
-console.log(`Ticket: ${ticket}\nAsking the model (this can take up to a minute or more)...\n`);
-const outcome = await triageBaseline(ticket);
+console.log(`Variant: ${rag ? 'rag' : 'baseline'}\nTicket: ${ticket}\nAsking the model (this can take up to a minute or more)...\n`);
+const outcome = await (rag ? triageRag : triageBaseline)(ticket);
 const seconds = (outcome.meta.latencyMs / 1000).toFixed(1);
+
+if (outcome.meta.retrieved?.length) {
+  console.log('Retrieved:');
+  for (const { sectionId, similarity } of outcome.meta.retrieved) console.log(`  ${similarity.toFixed(3)}  ${sectionId}`);
+  console.log();
+}
 
 if (outcome.ok) {
   console.log(JSON.stringify(outcome.result, null, 2));

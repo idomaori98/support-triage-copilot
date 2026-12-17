@@ -4,6 +4,7 @@ Defined in `server/src/triage/prompts.js`.
 
 - `SYSTEM_PROMPT`: role, status definitions, rules and writing style. Shared by all variants.
 - `buildTicketPrompt(ticket)`: wraps the customer text in `<ticket>` tags, separating data from instructions.
+- `buildRagPrompt(ticket, sections)`: the retrieved sections in `<knowledge_base>` tags, a note that some may be irrelevant, then the ticket.
 
 ## Decisions
 
