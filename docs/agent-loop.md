@@ -22,6 +22,17 @@ A result may cite only sections returned by searches in earlier steps.
 
 `meta` holds `steps`, `repairs`, `latencyMs`, `retrieved`, `accountLookup` and `trace` (each tool call with its arguments and response).
 
-No fallback to the fixed workflow yet, and the CLI does not run the agent yet. It has not been run against the real model.
+## Fallback
 
-Tests: `server/test/agent.test.js` (scripted model, no network).
+`triageWithFallback(ticket)` runs the agent. If it fails, the [RAG workflow](rag-triage.md) answers instead.
+
+- `meta.variant`: `agent` or `rag`, whichever answered.
+- `meta.fallback`: the agent's error, step count and trace.
+- No fallback on `quota_exceeded`: the workflow would fail too.
+- The workflow starts over: it does its own search and account lookup.
+
+A fallback run costs the agent's model calls plus the workflow's.
+
+The CLI does not run the agent yet. It has not been run against the real model.
+
+Tests: `server/test/agent.test.js`, `server/test/fallback.test.js` (scripted model, no network).

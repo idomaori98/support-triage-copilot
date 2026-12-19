@@ -4,6 +4,7 @@ import { findCitationProblems } from '../rag/citations.js';
 import { createKbStore } from '../rag/supabase.js';
 import { llmFailure, parseTriage } from './generate.js';
 import { buildTicketPrompt, SYSTEM_PROMPT } from './prompts.js';
+import { triageRag } from './rag.js';
 import { createTools, SUBMIT_TOOL, TOOL_DECLARATIONS } from './tools.js';
 
 export const AGENT_PROMPT = `${SYSTEM_PROMPT}
@@ -93,4 +94,29 @@ export async function triageAgent(
   }
 
   return failure('step_limit', `No valid result after ${maxSteps} steps.`);
+}
+
+/**
+ * The agent, with the fixed RAG workflow as a safety net for when it fails.
+ * `meta.variant` says which one answered; `meta.fallback` keeps what went wrong with the agent.
+ */
+export async function triageWithFallback(ticket, { llm = createLlm(), store = createKbStore(), ...options } = {}) {
+  const startedAt = Date.now();
+  const agent = await triageAgent(ticket, { llm, store, ...options });
+
+  // With no quota left the workflow would fail too.
+  if (agent.ok || agent.error.code === 'quota_exceeded') {
+    return { ...agent, meta: { ...agent.meta, variant: 'agent' } };
+  }
+
+  const workflow = await triageRag(ticket, { llm, store, lookup: options.lookup });
+  return {
+    ...workflow,
+    meta: {
+      ...workflow.meta,
+      variant: 'rag',
+      latencyMs: Date.now() - startedAt,
+      fallback: { error: agent.error, steps: agent.meta.steps, trace: agent.meta.trace },
+    },
+  };
 }
