@@ -31,6 +31,10 @@ Then open http://localhost:5173.
 
 An escalation shows its draft with **Approve** and **Reject**. Below it: the ticket count, the tickets, and other drafts still waiting (for example ones created from the CLI). After every decision the screen rereads both lists from the server. **Approve again** stays available to show that the count does not grow.
 
-The agent trace is not shown yet.
+## How this was decided
 
-Tests: `web/test/api.test.js`. The components have no automated tests and were checked by hand against the mock API.
+A collapsed section under each result, also under a failed one. For an agent run: each tool call, its result and whether the submission was accepted (including the agent's steps before a fallback). For `rag` and `baseline`: the account lookup and the retrieved sections with their similarity. `web/src/Trace.jsx`, text in `web/src/steps.js`.
+
+The mock API invents its traces.
+
+Tests: `web/test/api.test.js`, `web/test/steps.test.js`. The components have no automated tests and were checked by hand against the mock API.

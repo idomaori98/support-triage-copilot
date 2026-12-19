@@ -1,7 +1,9 @@
 import DraftActions from './DraftActions.jsx';
+import Trace from './Trace.jsx';
 
 export default function Result({ outcome, draft, busy, onDecide }) {
   if (!outcome.ok) {
+    const meta = outcome.meta;
     const { code, message, details = [] } = outcome.error;
     return (
       <section className="card error">
@@ -17,6 +19,7 @@ export default function Result({ outcome, draft, busy, onDecide }) {
             ))}
           </ul>
         )}
+        {meta && <Trace meta={meta} />}
       </section>
     );
   }
@@ -83,6 +86,8 @@ export default function Result({ outcome, draft, busy, onDecide }) {
           {draft && <DraftActions draft={draft} busy={busy} onDecide={onDecide} />}
         </>
       )}
+
+      <Trace meta={meta} />
 
       <p className="muted">
         {(meta.latencyMs / 1000).toFixed(1)}s{meta.variant === 'agent' && `, ${meta.steps} agent steps`}
