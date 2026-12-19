@@ -9,6 +9,8 @@ const llm = createLlm();
 const { text, attempts, latencyMs } = await llm.generateJson({ prompt, system, schema });
 ```
 
+`generateWithTools({ system, contents, tools, allowedTools })` is one turn of a tool-calling conversation (see [agent-loop.md](agent-loop.md)).
+
 `schema` is a JSON Schema. The returned `text` is raw: parsing and validating it is the caller's job.
 
 ## Failure handling

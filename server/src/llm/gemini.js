@@ -93,5 +93,26 @@ export function createLlm({
     return vectors;
   }
 
-  return { generateJson, embed };
+  /**
+   * One turn of a tool-calling conversation. The model must answer with tool calls.
+   * Returns the calls it asked for, and its message to append to `contents`.
+   */
+  async function generateWithTools({ system, contents, tools, allowedTools }) {
+    const { response } = await withRetry((abortSignal) =>
+      client.models.generateContent({
+        model,
+        contents,
+        config: {
+          systemInstruction: system,
+          tools: [{ functionDeclarations: tools }],
+          toolConfig: { functionCallingConfig: { mode: 'ANY', allowedFunctionNames: allowedTools } },
+          thinkingConfig: { thinkingLevel },
+          abortSignal,
+        },
+      }),
+    );
+    return { calls: response.functionCalls ?? [], content: response.candidates?.[0]?.content };
+  }
+
+  return { generateJson, generateWithTools, embed };
 }

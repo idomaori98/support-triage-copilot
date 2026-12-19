@@ -14,6 +14,6 @@
 - `tools.retrieved` and `tools.accountLookup` record what was actually seen in the run.
 - All tools are read-only. No tool creates or approves a ticket.
 
-The loop that uses these tools is not written yet.
+The loop that uses these tools: [agent-loop.md](agent-loop.md).
 
 Tests: `server/test/tools.test.js` (no network).

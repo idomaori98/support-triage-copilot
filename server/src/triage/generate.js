@@ -1,6 +1,14 @@
 import { LlmError } from '../llm/gemini.js';
 import { triageJsonSchema, TriageResult } from './schema.js';
 
+/** The error to report when a model call failed. Anything but an LlmError is a bug and is rethrown. */
+export function llmFailure(err) {
+  if (!(err instanceof LlmError)) throw err;
+  return err.quotaExhausted
+    ? { code: 'quota_exceeded', message: 'The daily model quota is used up. Try again tomorrow.', details: [err.message] }
+    : { code: 'llm_failed', message: 'The model could not be reached.', details: [err.message] };
+}
+
 /** Returns { result } for valid output, or { problems } describing what is wrong with it. */
 export function parseTriage(text) {
   let data;
@@ -46,14 +54,7 @@ export async function generateTriage({ llm, system, prompt, maxRepairs = 1, chec
     try {
       ({ text } = await llm.generateJson({ system, prompt: currentPrompt, schema: triageJsonSchema }));
     } catch (err) {
-      if (!(err instanceof LlmError)) throw err;
-      return {
-        ok: false,
-        error: err.quotaExhausted
-          ? { code: 'quota_exceeded', message: 'The daily model quota is used up. Try again tomorrow.', details: [err.message] }
-          : { code: 'llm_failed', message: 'The model could not be reached.', details: [err.message] },
-        meta: { repairs, latencyMs: Date.now() - startedAt },
-      };
+      return { ok: false, error: llmFailure(err), meta: { repairs, latencyMs: Date.now() - startedAt } };
     }
 
     const parsed = parseTriage(text);

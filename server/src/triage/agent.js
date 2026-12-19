@@ -1,0 +1,96 @@
+import { config } from '../config.js';
+import { createLlm } from '../llm/gemini.js';
+import { findCitationProblems } from '../rag/citations.js';
+import { createKbStore } from '../rag/supabase.js';
+import { llmFailure, parseTriage } from './generate.js';
+import { buildTicketPrompt, SYSTEM_PROMPT } from './prompts.js';
+import { createTools, SUBMIT_TOOL, TOOL_DECLARATIONS } from './tools.js';
+
+export const AGENT_PROMPT = `${SYSTEM_PROMPT}
+
+## Tools
+- Work by calling tools. The "context" mentioned above is what the tools return.
+- Search the knowledge base before stating any policy or product behavior. Search again with other words
+  if the results do not cover the ticket.
+- Look up the account only if the answer depends on it.
+- When you have enough, call ${SUBMIT_TOOL}. You have a limited number of steps.`;
+
+/**
+ * Triage where the model chooses which tools to call. One step is one model call.
+ * The loop ends on a valid submit_triage, on a second invalid one, or at the step limit.
+ * Never throws for model failures: returns { ok: false, error }.
+ */
+export async function triageAgent(
+  ticket,
+  { llm = createLlm(), store = createKbStore(), lookup, maxSteps = config.agent.maxSteps, maxRepairs = 1 } = {},
+) {
+  const startedAt = Date.now();
+  const tools = createTools({ llm, store, lookup });
+  const contents = [{ role: 'user', parts: [{ text: buildTicketPrompt(ticket) }] }];
+  const trace = [];
+  let repairs = 0;
+  let steps = 0;
+
+  const finish = (outcome) => ({
+    ...outcome,
+    meta: {
+      steps,
+      repairs,
+      latencyMs: Date.now() - startedAt,
+      retrieved: tools.retrieved,
+      accountLookup: tools.accountLookup,
+      trace,
+    },
+  });
+  const failure = (code, message, details = []) => finish({ ok: false, error: { code, message, details } });
+
+  while (steps < maxSteps) {
+    steps++;
+    let reply;
+    try {
+      reply = await llm.generateWithTools({
+        system: AGENT_PROMPT,
+        contents,
+        tools: TOOL_DECLARATIONS,
+        // On the last step the model may only submit, so a run does not end with nothing.
+        allowedTools: steps === maxSteps ? [SUBMIT_TOOL] : undefined,
+      });
+    } catch (err) {
+      return finish({ ok: false, error: llmFailure(err) });
+    }
+
+    // Sent back exactly as received: it carries the model's reasoning state between steps.
+    if (reply.content) contents.push(reply.content);
+    if (reply.calls.length === 0) {
+      trace.push({ step: steps, tool: null });
+      contents.push({ role: 'user', parts: [{ text: `Call a tool. Finish with ${SUBMIT_TOOL}.` }] });
+      continue;
+    }
+
+    // Only what the model had seen when it wrote this reply may be cited.
+    const seenIds = tools.retrieved.map((s) => s.sectionId);
+    const responses = [];
+
+    for (const { id, name, args } of reply.calls) {
+      let response;
+      if (name === SUBMIT_TOOL) {
+        const parsed = parseTriage(JSON.stringify(args ?? {}));
+        const problems = parsed.result ? findCitationProblems(parsed.result, seenIds) : parsed.problems;
+        trace.push({ step: steps, tool: name, problems });
+        if (problems.length === 0) return finish({ ok: true, result: parsed.result });
+        if (repairs >= maxRepairs) {
+          return failure('invalid_output', 'The model did not return a valid triage result.', problems);
+        }
+        repairs++;
+        response = { error: 'Rejected. Fix the problems and submit again.', problems };
+      } else {
+        response = await tools.run(name, args);
+        trace.push({ step: steps, tool: name, args, response });
+      }
+      responses.push({ functionResponse: { id, name, response } });
+    }
+    contents.push({ role: 'user', parts: responses });
+  }
+
+  return failure('step_limit', `No valid result after ${maxSteps} steps.`);
+}

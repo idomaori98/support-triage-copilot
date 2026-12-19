@@ -44,9 +44,9 @@ features:
     stage: 5
     status: in_progress
     requirement: "Assignment 3 (optional path): tool-calling loop with step limit and fallback"
-    files: [server/src/triage/tools.js]
-    tests: [server/test/tools.test.js, server/test/quota.test.js]
-    docs: [docs/tools.md]
+    files: [server/src/triage/tools.js, server/src/triage/agent.js]
+    tests: [server/test/tools.test.js, server/test/quota.test.js, server/test/agent.test.js]
+    docs: [docs/tools.md, docs/agent-loop.md]
 
   - id: tracker-approval
     stage: 6

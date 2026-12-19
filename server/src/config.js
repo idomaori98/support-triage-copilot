@@ -30,6 +30,9 @@ export const config = {
   mcp: {
     timeoutMs: 5_000,
   },
+  agent: {
+    maxSteps: 5,
+  },
   paths: {
     knowledgeBase: path.join(ROOT_DIR, 'case-pack/knowledge-base'),
     accounts: path.join(ROOT_DIR, 'case-pack/mock/accounts.json'),
