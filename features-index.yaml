@@ -65,11 +65,11 @@ features:
 
   - id: evaluation
     stage: 8
-    status: planned
+    status: in_progress
     requirement: "Assignment: baseline vs RAG on 8 cases, median latency, failure diagnosis and rerun"
-    files: []
-    tests: []
-    docs: []
+    files: [eval/run.js, eval/runner.js, eval/score.js]
+    tests: [eval/test/eval.test.js]
+    docs: [docs/evaluation.md]
 
   - id: web-ui
     stage: 9
