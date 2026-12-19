@@ -33,6 +33,9 @@ export const config = {
   agent: {
     maxSteps: 5,
   },
+  api: {
+    port: Number(env('PORT', '3001')),
+  },
   paths: {
     tracker: env('TRACKER_DB', path.join(ROOT_DIR, 'data/tracker.db')),
     knowledgeBase: path.join(ROOT_DIR, 'case-pack/knowledge-base'),

@@ -58,10 +58,10 @@ features:
 
   - id: http-api
     stage: 7
-    status: planned
-    files: []
-    tests: []
-    docs: []
+    status: in_progress
+    files: [server/src/api/app.js, server/src/api/server.js]
+    tests: [server/test/api.test.js]
+    docs: [docs/api.md]
 
   - id: evaluation
     stage: 8

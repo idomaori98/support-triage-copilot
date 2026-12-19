@@ -19,7 +19,8 @@
     "search": "node server/src/cli/search.js",
     "mcp-demo": "node mcp-server/src/demo.js",
     "lookup": "node server/src/cli/lookup.js",
-    "drafts": "node server/src/cli/drafts.js"
+    "drafts": "node server/src/cli/drafts.js",
+    "api": "node server/src/api/server.js"
   },
   "devDependencies": {
     "vitest": "^5.1.2"
