@@ -73,10 +73,10 @@ features:
 
   - id: web-ui
     stage: 9
-    status: planned
-    files: []
-    tests: []
-    docs: []
+    status: in_progress
+    files: [web/src/App.jsx, web/src/Result.jsx, web/src/api.js, web/vite.config.js, server/scripts/mock-api.js]
+    tests: [web/test/api.test.js]
+    docs: [docs/web-ui.md]
 
   - id: skills
     stage: 10

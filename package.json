@@ -21,7 +21,10 @@
     "lookup": "node server/src/cli/lookup.js",
     "drafts": "node server/src/cli/drafts.js",
     "api": "node server/src/api/server.js",
-    "eval": "node eval/run.js"
+    "eval": "node eval/run.js",
+    "web": "npm run dev -w @triage/web",
+    "web:mock": "npm run dev -w @triage/web -- --mode mock",
+    "api:mock": "node server/scripts/mock-api.js"
   },
   "devDependencies": {
     "vitest": "^5.1.2"
