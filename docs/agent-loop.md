@@ -33,6 +33,23 @@ A result may cite only sections returned by searches in earlier steps.
 
 A fallback run costs the agent's model calls plus the workflow's.
 
-The CLI does not run the agent yet. It has not been run against the real model.
+## Try it
+
+```bash
+npm run triage -- --case D8 --agent
+```
+
+The CLI prints each tool call, then the result.
+
+## Live runs so far (2026-12-19, gemini-3.5-flash configured)
+
+| Case | Result |
+| --- | --- |
+| D8 | Agent succeeded: lookup and search in step 1, submit in step 2. `needs_info`, as expected. 50s |
+| D1 | **Agent not yet seen working**: the first model call was aborted by the timeout on all 4 attempts (3 at 90s, 1 at 45s). The fallback answered with the expected `recommend` |
 
 Tests: `server/test/agent.test.js`, `server/test/fallback.test.js` (scripted model, no network).
+
+## Open
+
+- [ ] Rerun D1 with `--agent` on a fresh quota. If the first call still times out, the cause is in the request, not server load: diagnose it.

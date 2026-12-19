@@ -14,6 +14,12 @@ npm run triage -- --case D4
 npm run triage -- --case D4 --rag
 ```
 
+`--agent` runs the [agent](agent-loop.md) with its RAG fallback and prints its steps.
+
+```bash
+npm run triage -- --case D8 --agent
+```
+
 `--case` loads only the `ticket` field of a case from `case-pack/eval/development-cases.json`. The expected answer is never passed on.
 
 | Exit code | Meaning |

@@ -1,18 +1,34 @@
+import { triageWithFallback } from '../triage/agent.js';
 import { triageBaseline } from '../triage/baseline.js';
 import { triageRag } from '../triage/rag.js';
 import { readArgs, USAGE } from './args.js';
+import { formatTrace } from './trace.js';
 
-let ticket, rag;
+let ticket, variant;
 try {
-  ({ ticket, rag } = readArgs(process.argv.slice(2)));
+  ({ ticket, variant } = readArgs(process.argv.slice(2)));
 } catch (err) {
   console.error(`${err.message}\n\n${USAGE}`);
   process.exit(2);
 }
 
-console.log(`Variant: ${rag ? 'rag' : 'baseline'}\nTicket: ${ticket}\nAsking the model (this can take up to a minute or more)...\n`);
-const outcome = await (rag ? triageRag : triageBaseline)(ticket);
+console.log(`Variant: ${variant}\nTicket: ${ticket}\nAsking the model (this can take up to a minute or more)...\n`);
+const triage = { baseline: triageBaseline, rag: triageRag, agent: triageWithFallback }[variant];
+const outcome = await triage(ticket);
 const seconds = (outcome.meta.latencyMs / 1000).toFixed(1);
+
+const { fallback } = outcome.meta;
+const trace = fallback?.trace ?? outcome.meta.trace;
+if (trace) {
+  console.log('Agent steps:');
+  console.log(formatTrace(trace).join('\n'));
+  console.log();
+}
+if (fallback) {
+  console.log(`Agent failed [${fallback.error.code}], answered by the RAG workflow instead.`);
+  for (const line of fallback.error.details) console.log(`  - ${line}`);
+  console.log();
+}
 
 const lookup = outcome.meta.accountLookup;
 if (lookup) {
