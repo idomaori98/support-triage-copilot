@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { submitTicket } from './api.js';
+import { decideDraft, listDrafts, listTickets, submitTicket } from './api.js';
 import Result from './Result.jsx';
+import Tracker from './Tracker.jsx';
 
 const VARIANTS = [
   ['agent', 'Agent (the model picks the tools)'],
@@ -15,6 +16,32 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [seconds, setSeconds] = useState(0);
 
+  const [tracker, setTracker] = useState({ tickets: [], drafts: [] });
+  const [busy, setBusy] = useState(false);
+  const [decisionError, setDecisionError] = useState(null);
+
+  // Always reread from the server, so the screen shows what is really stored.
+  async function refreshTracker() {
+    const [tickets, drafts] = await Promise.all([listTickets(), listDrafts()]);
+    if (tickets.ok && drafts.ok) setTracker({ tickets: tickets.tickets, drafts: drafts.drafts });
+  }
+  useEffect(() => {
+    refreshTracker();
+  }, []);
+
+  async function decide(draftId, decision) {
+    setBusy(true);
+    setDecisionError(null);
+    const reply = await decideDraft(draftId, decision);
+    if (!reply.ok) setDecisionError(reply.error.message);
+    await refreshTracker();
+    setBusy(false);
+  }
+
+  // The stored draft is newer than the copy that came with the triage result.
+  const current = outcome?.draft && (tracker.drafts.find((d) => d.draftId === outcome.draft.draftId) ?? outcome.draft);
+  const pending = tracker.drafts.filter((d) => d.status === 'pending' && d.draftId !== current?.draftId);
+
   // The model can take minutes, so show that something is still happening.
   useEffect(() => {
     if (!loading) return undefined;
@@ -27,7 +54,9 @@ export default function App() {
     event.preventDefault();
     setLoading(true);
     setOutcome(null);
+    setDecisionError(null);
     setOutcome(await submitTicket({ ticket, variant }));
+    await refreshTracker();
     setLoading(false);
   }
 
@@ -63,8 +92,11 @@ export default function App() {
 
       <div aria-live="polite">
         {loading && <p className="muted">Waiting for the model: {seconds}s. This can take a few minutes.</p>}
-        {outcome && <Result outcome={outcome} />}
+        {outcome && <Result outcome={outcome} draft={current} busy={busy} onDecide={decide} />}
+        {decisionError && <p className="notice">{decisionError}</p>}
       </div>
+
+      <Tracker tickets={tracker.tickets} pending={pending} busy={busy} onDecide={decide} />
     </main>
   );
 }

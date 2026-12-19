@@ -1,4 +1,6 @@
-export default function Result({ outcome }) {
+import DraftActions from './DraftActions.jsx';
+
+export default function Result({ outcome, draft, busy, onDecide }) {
   if (!outcome.ok) {
     const { code, message, details = [] } = outcome.error;
     return (
@@ -19,7 +21,7 @@ export default function Result({ outcome }) {
     );
   }
 
-  const { result, draft, meta } = outcome;
+  const { result, meta } = outcome;
   const draftFields = result.follow_up_draft && Object.entries(result.follow_up_draft);
 
   return (
@@ -66,7 +68,8 @@ export default function Result({ outcome }) {
           <h2>Follow-up draft</h2>
           {draft && (
             <p className="muted">
-              <code>{draft.draftId}</code> is {draft.status}. No ticket is created without approval.
+              <code>{draft.draftId}</code> is <strong>{draft.status}</strong>.
+              {draft.status === 'pending' && ' No ticket is created without approval.'}
             </p>
           )}
           <dl>
@@ -77,6 +80,7 @@ export default function Result({ outcome }) {
               </div>
             ))}
           </dl>
+          {draft && <DraftActions draft={draft} busy={busy} onDecide={onDecide} />}
         </>
       )}
 

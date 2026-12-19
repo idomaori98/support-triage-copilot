@@ -27,6 +27,10 @@ Then open http://localhost:5173.
 | `web/src/api.js` | The request to the backend |
 | `web/vite.config.js` | Forwards `/api` to the backend, so no CORS is needed |
 
-Approve, reject, the ticket list and the agent trace are not shown yet.
+## Approval
+
+An escalation shows its draft with **Approve** and **Reject**. Below it: the ticket count, the tickets, and other drafts still waiting (for example ones created from the CLI). After every decision the screen rereads both lists from the server. **Approve again** stays available to show that the count does not grow.
+
+The agent trace is not shown yet.
 
 Tests: `web/test/api.test.js`. The components have no automated tests and were checked by hand against the mock API.

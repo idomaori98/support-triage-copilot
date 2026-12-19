@@ -74,7 +74,7 @@ features:
   - id: web-ui
     stage: 9
     status: in_progress
-    files: [web/src/App.jsx, web/src/Result.jsx, web/src/api.js, web/vite.config.js, server/scripts/mock-api.js]
+    files: [web/src/App.jsx, web/src/Result.jsx, web/src/Tracker.jsx, web/src/DraftActions.jsx, web/src/api.js, web/vite.config.js, server/scripts/mock-api.js]
     tests: [web/test/api.test.js]
     docs: [docs/web-ui.md]
 
