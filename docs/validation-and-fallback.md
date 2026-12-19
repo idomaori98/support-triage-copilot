@@ -10,6 +10,7 @@
 | Not JSON, or breaks the schema / status rules | One repair call that includes the rejected answer and the problems | `ok: true` if the repair is valid |
 | Still invalid after the repair | Give up | `{ ok: false, error: { code: 'invalid_output', message, details }, meta }` |
 | `LlmError` (after the client's own retries) | Give up, no repair | `{ ok: false, error: { code: 'llm_failed', message, details }, meta }` |
+| Daily quota used up | Give up at once | `{ ok: false, error: { code: 'quota_exceeded', ... }, meta }` |
 | Any other exception | Rethrown: it is a bug | |
 
 `meta` is `{ repairs, latencyMs }`.

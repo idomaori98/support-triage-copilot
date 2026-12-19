@@ -16,6 +16,7 @@ const { text, attempts, latencyMs } = await llm.generateJson({ prompt, system, s
 | Failure | Behavior |
 | --- | --- |
 | 429, 500, 503, 504, timeout | Retried, up to 3 attempts total, waiting 1s then 2s |
+| 429 for the daily quota (`...PerDay...`) | Not retried. `LlmError.quotaExhausted` is true |
 | Any other error (400, 401, 404, ...) | Not retried |
 | Final failure | Throws `LlmError` with `attempts` and the original error as `cause` |
 

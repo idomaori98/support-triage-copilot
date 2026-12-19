@@ -5,15 +5,20 @@ import { config } from '../config.js';
 const RETRYABLE_STATUSES = new Set([429, 500, 503, 504]);
 
 export class LlmError extends Error {
-  constructor(message, { cause, attempts }) {
+  constructor(message, { cause, attempts, quotaExhausted = false }) {
     super(message, { cause });
     this.name = 'LlmError';
     this.attempts = attempts;
+    this.quotaExhausted = quotaExhausted;
   }
 }
 
+// A 429 can mean "too fast" (worth retrying) or "no requests left today" (not worth it).
+const isDailyQuota = (err) => err.status === 429 && /PerDay/.test(err.message);
+
 const isRetryable = (err) =>
-  RETRYABLE_STATUSES.has(err.status) || err.name === 'AbortError' || err.name === 'TimeoutError';
+  !isDailyQuota(err) &&
+  (RETRYABLE_STATUSES.has(err.status) || err.name === 'AbortError' || err.name === 'TimeoutError');
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -39,6 +44,7 @@ export function createLlm({
           throw new LlmError(`Gemini call failed after ${attempt} attempt(s): ${err.message}`, {
             cause: err,
             attempts: attempt,
+            quotaExhausted: isDailyQuota(err),
           });
         }
         await sleep(baseDelayMs * 2 ** (attempt - 1));

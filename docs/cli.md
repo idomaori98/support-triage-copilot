@@ -19,5 +19,5 @@ npm run triage -- --case D4 --rag
 | Exit code | Meaning |
 | --- | --- |
 | 0 | Valid triage result printed |
-| 1 | Triage failed (`retrieval_failed`, `llm_failed` or `invalid_output`) |
+| 1 | Triage failed (`retrieval_failed`, `llm_failed`, `quota_exceeded` or `invalid_output`) |
 | 2 | Bad arguments |

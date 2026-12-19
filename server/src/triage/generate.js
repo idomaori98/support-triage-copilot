@@ -49,7 +49,9 @@ export async function generateTriage({ llm, system, prompt, maxRepairs = 1, chec
       if (!(err instanceof LlmError)) throw err;
       return {
         ok: false,
-        error: { code: 'llm_failed', message: 'The model could not be reached.', details: [err.message] },
+        error: err.quotaExhausted
+          ? { code: 'quota_exceeded', message: 'The daily model quota is used up. Try again tomorrow.', details: [err.message] }
+          : { code: 'llm_failed', message: 'The model could not be reached.', details: [err.message] },
         meta: { repairs, latencyMs: Date.now() - startedAt },
       };
     }
