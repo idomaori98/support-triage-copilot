@@ -58,9 +58,9 @@ features:
 
   - id: http-api
     stage: 7
-    status: in_progress
-    files: [server/src/api/app.js, server/src/api/server.js]
-    tests: [server/test/api.test.js]
+    status: done
+    files: [server/src/api/app.js, server/src/api/server.js, server/src/api/guard.js]
+    tests: [server/test/api.test.js, server/test/api-drafts.test.js]
     docs: [docs/api.md]
 
   - id: evaluation
