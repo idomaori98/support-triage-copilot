@@ -18,7 +18,8 @@
     "index-kb": "node server/src/cli/index-kb.js",
     "search": "node server/src/cli/search.js",
     "mcp-demo": "node mcp-server/src/demo.js",
-    "lookup": "node server/src/cli/lookup.js"
+    "lookup": "node server/src/cli/lookup.js",
+    "drafts": "node server/src/cli/drafts.js"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

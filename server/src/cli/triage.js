@@ -1,3 +1,5 @@
+import { proposeFollowUp } from '../tracker/intake.js';
+import { createTracker } from '../tracker/tracker.js';
 import { triageWithFallback } from '../triage/agent.js';
 import { triageBaseline } from '../triage/baseline.js';
 import { triageRag } from '../triage/rag.js';
@@ -49,6 +51,13 @@ if (outcome.meta.removedCitations?.length) {
 if (outcome.ok) {
   console.log(JSON.stringify(outcome.result, null, 2));
   console.log(`\n${seconds}s, repairs: ${outcome.meta.repairs}`);
+
+  const draft = proposeFollowUp(ticket, outcome, createTracker());
+  if (draft) {
+    console.log(`\nDraft ${draft.draftId} is ${draft.status}. No ticket is created without your approval:`);
+    console.log(`  npm run drafts -- approve ${draft.draftId}`);
+    console.log(`  npm run drafts -- reject ${draft.draftId}`);
+  }
 } else {
   const { code, message, details } = outcome.error;
   console.error(`Triage failed [${code}]: ${message}`);

@@ -104,6 +104,7 @@ export function createTracker({ file = config.paths.tracker } = {}) {
     }),
 
     getDraft,
+    listDrafts: () => db.prepare('select * from drafts order by created_at').all().map(toDraft),
     listTickets: () => db.prepare('select * from tickets order by ticket_id').all().map(toTicket),
     close: () => db.close(),
   };

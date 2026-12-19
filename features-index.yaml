@@ -50,10 +50,10 @@ features:
 
   - id: tracker-approval
     stage: 6
-    status: in_progress
+    status: done
     requirement: "Assignment 4: approve/reject, local ticket storage, no duplicates"
-    files: [server/src/tracker/tracker.js]
-    tests: [server/test/tracker.test.js]
+    files: [server/src/tracker/tracker.js, server/src/tracker/intake.js, server/src/cli/drafts.js]
+    tests: [server/test/tracker.test.js, server/test/intake.test.js]
     docs: [docs/tracker-and-approval.md]
 
   - id: http-api
