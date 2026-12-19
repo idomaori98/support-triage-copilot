@@ -14,6 +14,12 @@ console.log(`Variant: ${rag ? 'rag' : 'baseline'}\nTicket: ${ticket}\nAsking the
 const outcome = await (rag ? triageRag : triageBaseline)(ticket);
 const seconds = (outcome.meta.latencyMs / 1000).toFixed(1);
 
+const lookup = outcome.meta.accountLookup;
+if (lookup) {
+  const details = lookup.outcome === 'found' ? JSON.stringify(lookup.account) : (lookup.message ?? '');
+  console.log(`Account lookup (${lookup.accountId}): ${lookup.outcome} ${details}\n`);
+}
+
 if (outcome.meta.retrieved?.length) {
   console.log('Retrieved:');
   for (const { sectionId, similarity } of outcome.meta.retrieved) console.log(`  ${similarity.toFixed(3)}  ${sectionId}`);

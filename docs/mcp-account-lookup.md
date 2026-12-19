@@ -43,4 +43,4 @@ npm run lookup -- A104
 
 Tests: `server/test/mcp-client.test.js` (starts the real server, no network).
 
-Not connected to triage yet.
+How triage uses the result: [workflow.md](workflow.md).

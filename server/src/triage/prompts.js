@@ -30,11 +30,24 @@ You receive one customer support ticket and decide what should happen next.
 - Write all fields in English, whatever language the ticket is written in.
 `.trim();
 
-export function buildTicketPrompt(ticket) {
-  return `<ticket>\n${ticket}\n</ticket>`;
+function describeAccount({ accountId, outcome, account }) {
+  switch (outcome) {
+    case 'found':
+      return JSON.stringify(account, null, 2);
+    case 'not_found':
+      return `The lookup succeeded: no account with ID ${accountId} exists. The ID may be mistyped.`;
+    default:
+      return `The lookup for ${accountId} is unavailable right now. You do not know whether this account exists, its plan or its settings. Do not assume any of them.`;
+  }
 }
 
-export function buildRagPrompt(ticket, sections) {
+/** `account` is the result of getAccountContext, or null when no lookup was made. */
+export function buildTicketPrompt(ticket, account = null) {
+  const block = account ? `<account_lookup>\n${describeAccount(account)}\n</account_lookup>\n\n` : '';
+  return `${block}<ticket>\n${ticket}\n</ticket>`;
+}
+
+export function buildRagPrompt(ticket, sections, account = null) {
   const context = sections
     .map(({ sectionId, title, content }) => `<section id="${sectionId}" title="${title}">\n${content}\n</section>`)
     .join('\n\n');
@@ -48,5 +61,5 @@ If none of them covers the ticket, treat it as missing knowledge.
 ${context}
 </knowledge_base>
 
-${buildTicketPrompt(ticket)}`;
+${buildTicketPrompt(ticket, account)}`;
 }
