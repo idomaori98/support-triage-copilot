@@ -34,6 +34,7 @@ export const config = {
     maxSteps: 5,
   },
   paths: {
+    tracker: path.join(ROOT_DIR, 'data/tracker.db'),
     knowledgeBase: path.join(ROOT_DIR, 'case-pack/knowledge-base'),
     accounts: path.join(ROOT_DIR, 'case-pack/mock/accounts.json'),
     evalCases: path.join(ROOT_DIR, 'case-pack/eval/development-cases.json'),
