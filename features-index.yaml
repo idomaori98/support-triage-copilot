@@ -94,8 +94,8 @@ features:
 
   - id: submission
     stage: 12
-    status: planned
+    status: in_progress
     requirement: "Assignment: README with setup/run/demo commands, one-page engineering note"
-    files: []
+    files: [README.md]
     tests: []
-    docs: []
+    docs: [docs/setup.md]

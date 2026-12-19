@@ -22,6 +22,9 @@
    ```
 4. `GEMINI_MODEL` defaults to `gemini-3.5-flash` in `.env.example`. If you change it, run `npm run smoke` again: a listed model can still be blocked or have no free-tier quota.
 
+5. In the Supabase SQL Editor, run `supabase/migrations/001_kb_sections.sql` once.
+6. Index the knowledge base: `npm run index-kb`.
+
 ## Notes
 
 - `.env` is git-ignored. Never commit it.

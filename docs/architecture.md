@@ -10,7 +10,7 @@ This is the target design. What is already built is tracked in [`features-index.
 | LLM and embeddings | external | Gemini via `@google/genai` | Generation, tool calling, embeddings (768 dims) |
 | Vector DB | external | Supabase (Postgres + pgvector) | Stores and searches knowledge-base sections |
 | Account lookup | `mcp-server/` | MCP over stdio | Read-only tool over `case-pack/mock/accounts.json` |
-| Tracker and memory | `server/` | SQLite | Drafts, approved tickets, per-account history |
+| Tracker | `server/` | SQLite | Drafts and approved tickets |
 | Operator UI | `web/` | React + Vite | Submit tickets, inspect traces, approve or reject |
 
 ## Triage variants
