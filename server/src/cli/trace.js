@@ -7,7 +7,9 @@ export function formatTrace(trace) {
     }
     const result = response.error
       ? `error: ${response.error}`
-      : (response.outcome ?? response.sections.map((s) => s.id).join(', '));
+      : response.skill
+        ? 'loaded'
+        : (response.outcome ?? response.sections.map((s) => s.id).join(', '));
     return `  ${step}. ${tool} ${JSON.stringify(args)} -> ${result}`;
   });
 }

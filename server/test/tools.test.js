@@ -8,8 +8,25 @@ const setup = ({ rows = [row('DOC#a', 0.8)], lookup = vi.fn(async () => ({ outco
   return { tools: createTools({ llm, store, lookup }), llm, store, lookup };
 };
 
-it('declares the three tools', () => {
-  expect(TOOL_DECLARATIONS.map((t) => t.name)).toEqual(['search_knowledge_base', 'lookup_account', 'submit_triage']);
+it('declares the four tools', () => {
+  expect(TOOL_DECLARATIONS.map((t) => t.name)).toEqual([
+    'search_knowledge_base', 'lookup_account', 'load_skill', 'submit_triage',
+  ]);
+});
+
+describe('load_skill', () => {
+  const skills = [{ name: 'exports', description: 'd', body: 'Check the plan.' }];
+  const tools = createTools({ llm: {}, store: {}, skills });
+
+  it('returns the instructions', async () => {
+    expect(await tools.run('load_skill', { name: ' Exports ' })).toEqual({
+      skill: 'exports', instructions: 'Check the plan.',
+    });
+  });
+
+  it('names the available skills when asked for another one', async () => {
+    expect((await tools.run('load_skill', { name: 'refunds' })).error).toContain('Available: exports');
+  });
 });
 
 describe('search_knowledge_base', () => {

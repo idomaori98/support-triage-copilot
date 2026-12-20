@@ -8,6 +8,10 @@
 2. The model's message is appended unchanged: it carries the thought signatures the next call needs.
 3. Each requested tool runs, and all results go back in one message.
 
+## Skills
+
+The system prompt lists each [skill](skills.md) by name and description. The model loads instructions with `load_skill`, and is asked to do it in the first step together with other calls, because every step is a model call. `skills: []` removes both the list and the tool.
+
 ## How it ends
 
 | What happens | Outcome |

@@ -22,6 +22,12 @@ A fact placed in a skill would reach the answer without a citation, so a test ke
 
 Tests: `server/test/skills.test.js`.
 
+## Use by the agent
+
+The catalog is added to the agent's system prompt, and `load_skill` returns one skill's instructions (`server/src/triage/agent.js`, `tools.js`). The baseline and RAG variants do not use skills, so the recorded evaluation is unchanged.
+
+Tests: `server/test/agent.test.js`, `server/test/tools.test.js` (scripted model).
+
 ## Status
 
-Not connected to the agent yet. The baseline and RAG variants do not use skills.
+Not yet run with the real model.

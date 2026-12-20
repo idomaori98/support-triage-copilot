@@ -6,6 +6,7 @@ import { createTracker } from '../src/tracker/tracker.js';
 const meta = (extra) => ({ latencyMs: 1200, retrieved: [], steps: 2, variant: 'agent', ...extra });
 const section = (id) => ({ sectionId: id, similarity: 0.74 });
 const steps = (id, sectionId) => [
+  { step: 1, tool: 'load_skill', args: { name: 'exports' }, response: { skill: 'exports' } },
   { step: 1, tool: 'lookup_account', args: { account_id: id }, response: { outcome: 'found', account: { plan: 'pro', scheduled_exports_enabled: true } } },
   { step: 1, tool: 'search_knowledge_base', args: { query: '[mock] search' }, response: { sections: [{ id: sectionId }] } },
   { step: 2, tool: 'submit_triage', problems: [] },

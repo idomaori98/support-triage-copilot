@@ -13,7 +13,7 @@ const lookup = call('lookup_account', { account_id: 'A104' });
 const submit = (result = answer()) => call('submit_triage', result);
 
 /** A scripted model: each argument is the list of tool calls of one step. */
-function run(steps, { maxSteps } = {}) {
+function run(steps, { maxSteps, skills } = {}) {
   const seen = [];
   const generateWithTools = vi.fn(async (request) => {
     seen.push(structuredClone(request));
@@ -25,6 +25,7 @@ function run(steps, { maxSteps } = {}) {
     store: { search: vi.fn(async () => [{ section_id: ID, title: 't', content: 'c', similarity: 0.7 }]) },
     lookup: async () => ({ outcome: 'found', account: { plan: 'starter' } }),
     maxSteps,
+    skills,
   };
   return { outcome: triageAgent('A104 lost its export', deps), seen };
 }
@@ -49,6 +50,22 @@ describe('triageAgent', () => {
     expect(toolTurn.parts[0].functionResponse).toMatchObject({
       id: 'lookup_account-id', name: 'lookup_account', response: { outcome: 'found' },
     });
+  });
+
+  it('lists skills in the prompt and sends the instructions only when asked', async () => {
+    const skills = [{ name: 'exports', description: 'Late exports.', body: 'Check the plan.' }];
+    const { outcome, seen } = run([[call('load_skill', { name: 'exports' }), search], [submit()]], { skills });
+    expect((await outcome).ok).toBe(true);
+    expect(seen[0].system).toContain('- exports: Late exports.');
+    expect(seen[0].system).not.toContain('Check the plan.');
+    expect(JSON.stringify(seen[1].contents.at(-1))).toContain('Check the plan.');
+  });
+
+  it('offers no skill tool when there are no skills', async () => {
+    const { outcome, seen } = run([[search], [submit()]], { skills: [] });
+    await outcome;
+    expect(seen[0].tools.map((t) => t.name)).not.toContain('load_skill');
+    expect(seen[0].system).not.toContain('## Skills');
   });
 
   it('answers several calls of one step in one message', async () => {

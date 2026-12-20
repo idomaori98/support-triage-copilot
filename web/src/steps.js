@@ -17,9 +17,10 @@ export function describeStep({ step, tool, args, response, problems }) {
       result: problems.length ? `Rejected: ${problems.join('; ')}` : 'Accepted.',
     };
   }
-  const argument = args.query ?? args.account_id ?? JSON.stringify(args);
+  const argument = args.query ?? args.account_id ?? args.name ?? JSON.stringify(args);
   const action = `${tool}(${argument})`;
   if (response.error) return { step, action, result: `Error: ${response.error}` };
+  if (response.skill) return { step, action, result: 'Instructions loaded.' };
   if (response.sections) {
     return { step, action, result: response.sections.map((s) => s.id).join(', ') || 'Nothing found.' };
   }

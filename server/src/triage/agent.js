@@ -2,10 +2,11 @@ import { config } from '../config.js';
 import { createLlm } from '../llm/gemini.js';
 import { findCitationProblems } from '../rag/citations.js';
 import { createKbStore } from '../rag/supabase.js';
+import { loadSkills, skillCatalog } from '../skills/loader.js';
 import { llmFailure, parseTriage } from './generate.js';
 import { buildTicketPrompt, SYSTEM_PROMPT } from './prompts.js';
 import { triageRag } from './rag.js';
-import { createTools, SUBMIT_TOOL, TOOL_DECLARATIONS } from './tools.js';
+import { createTools, SKILL_TOOL, SUBMIT_TOOL, TOOL_DECLARATIONS } from './tools.js';
 
 export const AGENT_PROMPT = `${SYSTEM_PROMPT}
 
@@ -16,6 +17,20 @@ export const AGENT_PROMPT = `${SYSTEM_PROMPT}
 - Look up the account only if the answer depends on it.
 - When you have enough, call ${SUBMIT_TOOL}. You have a limited number of steps.`;
 
+/** The prompt and tools of a run. With no skills, the agent is as it was without them. */
+function setup(skills) {
+  if (skills.length === 0) {
+    return { system: AGENT_PROMPT, declarations: TOOL_DECLARATIONS.filter((t) => t.name !== SKILL_TOOL) };
+  }
+  const system = `${AGENT_PROMPT}
+
+## Skills
+Instructions for specific kinds of tickets. Load the ones that fit this ticket with ${SKILL_TOOL}, in your
+first step, together with your other calls. Load none if none fits.
+${skillCatalog(skills)}`;
+  return { system, declarations: TOOL_DECLARATIONS };
+}
+
 /**
  * Triage where the model chooses which tools to call. One step is one model call.
  * The loop ends on a valid submit_triage, on a second invalid one, or at the step limit.
@@ -23,10 +38,18 @@ export const AGENT_PROMPT = `${SYSTEM_PROMPT}
  */
 export async function triageAgent(
   ticket,
-  { llm = createLlm(), store = createKbStore(), lookup, maxSteps = config.agent.maxSteps, maxRepairs = 1 } = {},
+  {
+    llm = createLlm(),
+    store = createKbStore(),
+    lookup,
+    skills = loadSkills(),
+    maxSteps = config.agent.maxSteps,
+    maxRepairs = 1,
+  } = {},
 ) {
   const startedAt = Date.now();
-  const tools = createTools({ llm, store, lookup });
+  const { system, declarations } = setup(skills);
+  const tools = createTools({ llm, store, lookup, skills });
   const contents = [{ role: 'user', parts: [{ text: buildTicketPrompt(ticket) }] }];
   const trace = [];
   let repairs = 0;
@@ -50,9 +73,9 @@ export async function triageAgent(
     let reply;
     try {
       reply = await llm.generateWithTools({
-        system: AGENT_PROMPT,
+        system,
         contents,
-        tools: TOOL_DECLARATIONS,
+        tools: declarations,
         // On the last step the model may only submit, so a run does not end with nothing.
         allowedTools: steps === maxSteps ? [SUBMIT_TOOL] : undefined,
       });

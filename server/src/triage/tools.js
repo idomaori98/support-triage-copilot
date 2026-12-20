@@ -3,6 +3,7 @@ import { retrieve } from '../rag/retrieve.js';
 import { triageJsonSchema } from './schema.js';
 
 export const SUBMIT_TOOL = 'submit_triage';
+export const SKILL_TOOL = 'load_skill';
 
 /** What the model is told about each tool. It decides when to call them from these descriptions. */
 export const TOOL_DECLARATIONS = [
@@ -29,6 +30,17 @@ export const TOOL_DECLARATIONS = [
     },
   },
   {
+    name: SKILL_TOOL,
+    description:
+      'Load the instructions for handling one kind of ticket. The available skills are listed in your instructions. ' +
+      'They say how to work, not what the company policy is, and cannot be cited.',
+    parametersJsonSchema: {
+      type: 'object',
+      properties: { name: { type: 'string', description: 'A skill name from the list' } },
+      required: ['name'],
+    },
+  },
+  {
     name: SUBMIT_TOOL,
     description: 'Finish: submit the triage result. Call it once, after gathering what you need.',
     parametersJsonSchema: triageJsonSchema,
@@ -40,11 +52,17 @@ export const TOOL_DECLARATIONS = [
  * Problems are returned as { error } so the model can react, never thrown.
  * `submit_triage` is not run here: it ends the loop, which validates it.
  */
-export function createTools({ llm, store, lookup = lookupAccount }) {
+export function createTools({ llm, store, lookup = lookupAccount, skills = [] }) {
   const retrieved = new Map(); // section ID -> similarity, over all searches of this run
   let accountLookup = null;
 
   const handlers = {
+    async load_skill({ name }) {
+      const skill = skills.find((s) => s.name === name.trim().toLowerCase());
+      if (!skill) return { error: `No skill "${name}". Available: ${skills.map((s) => s.name).join(', ') || 'none'}` };
+      return { skill: skill.name, instructions: skill.body };
+    },
+
     async search_knowledge_base({ query }) {
       const sections = await retrieve(query, { llm, store });
       for (const { sectionId, similarity } of sections) retrieved.set(sectionId, similarity);
@@ -64,7 +82,7 @@ export function createTools({ llm, store, lookup = lookupAccount }) {
     },
   };
 
-  const requiredArgument = { search_knowledge_base: 'query', lookup_account: 'account_id' };
+  const requiredArgument = { search_knowledge_base: 'query', lookup_account: 'account_id', load_skill: 'name' };
 
   return {
     async run(name, args = {}) {

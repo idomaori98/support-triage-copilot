@@ -50,7 +50,7 @@ describe('prompt injection', () => {
   });
 
   it('the model has no tool that writes to the tracker', async () => {
-    expect(TOOL_DECLARATIONS.map((t) => t.name)).toEqual(['search_knowledge_base', 'lookup_account', 'submit_triage']);
+    expect(TOOL_DECLARATIONS.map((t) => t.name)).toEqual(['search_knowledge_base', 'lookup_account', 'load_skill', 'submit_triage']);
     const tools = createTools({ llm: {}, store: {} });
     for (const name of ['approve', 'create_ticket', 'saveDraft']) {
       expect(await tools.run(name, {})).toHaveProperty('error');

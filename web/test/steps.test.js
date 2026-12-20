@@ -17,6 +17,7 @@ it.each([
   [{ step: 2, tool: 'approve', args: {}, response: { error: 'Unknown tool "approve"' } }, 'approve({})', 'Error: Unknown tool "approve"'],
   [{ step: 3, tool: 'submit_triage', problems: ['bad citation'] }, 'Submitted the result', 'Rejected: bad citation'],
   [{ step: 4, tool: 'submit_triage', problems: [] }, 'Submitted the result', 'Accepted.'],
+  [{ step: 1, tool: 'load_skill', args: { name: 'exports' }, response: { skill: 'exports' } }, 'load_skill(exports)', 'Instructions loaded.'],
   [{ step: 5, tool: null }, 'No tool was called', 'Asked again to call a tool.'],
 ])('describes a trace entry', (entry, action, result) => {
   expect(describeStep(entry)).toEqual({ step: entry.step, action, result });

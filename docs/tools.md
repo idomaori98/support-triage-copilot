@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `search_knowledge_base` | `query` | `{ sections: [{ id, title, content }] }`, current sections only |
 | `lookup_account` | `account_id` | `{ outcome: found, account }`, `{ outcome: not_found, note }`, or `timeout` / `error` with a note not to assume anything |
+| `load_skill` | `name` | `{ skill, instructions }`, or `{ error }` with the available names. See [skills.md](skills.md) |
 | `submit_triage` | the triage result schema | nothing: it ends the loop, which validates it |
 
 ## Rules
