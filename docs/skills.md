@@ -30,4 +30,4 @@ Tests: `server/test/agent.test.js`, `server/test/tools.test.js` (scripted model)
 
 ## Status
 
-Not yet run with the real model.
+One live run (2026-12-20, case D1): the model loaded `exports` and no other skill, in the first step. A single run does not show that it always chooses well.

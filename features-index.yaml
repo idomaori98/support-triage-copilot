@@ -42,7 +42,7 @@ features:
 
   - id: agent-loop
     stage: 5
-    status: in_progress
+    status: done
     requirement: "Assignment 3 (optional path): tool-calling loop with step limit and fallback"
     files: [server/src/triage/tools.js, server/src/triage/agent.js, server/src/cli/trace.js]
     tests: [server/test/tools.test.js, server/test/quota.test.js, server/test/agent.test.js, server/test/fallback.test.js, server/test/trace.test.js]
@@ -80,7 +80,7 @@ features:
 
   - id: skills
     stage: 10
-    status: in_progress
+    status: done
     files: [server/src/skills/loader.js, skills/]
     tests: [server/test/skills.test.js]
     docs: [docs/skills.md]

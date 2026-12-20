@@ -45,15 +45,14 @@ npm run triage -- --case D8 --agent
 
 The CLI prints each tool call, then the result.
 
-## Live runs so far (2026-12-19, gemini-3.5-flash configured)
+## Live runs (gemini-3.5-flash configured)
 
-| Case | Result |
-| --- | --- |
-| D8 | Agent succeeded: lookup and search in step 1, submit in step 2. `needs_info`, as expected. 50s |
-| D1 | **Agent not yet seen working**: the first model call was aborted by the timeout on all 4 attempts (3 at 90s, 1 at 45s). The fallback answered with the expected `recommend` |
+| Date | Case | Result |
+| --- | --- | --- |
+| 2026-12-19 | D8 | Agent succeeded: lookup and search in step 1, submit in step 2. `needs_info`, as expected. 50s |
+| 2026-12-19 | D1 | First model call aborted by the timeout on all 4 attempts. The fallback answered |
+| 2026-12-20 | D1 | Agent succeeded with skills: `load_skill(exports)`, lookup and search in step 1, submit in step 2. `recommend`, as expected. 67s |
+
+The cause of the D1 timeouts was never found. They did not repeat in the run of 2026-12-20.
 
 Tests: `server/test/agent.test.js`, `server/test/fallback.test.js` (scripted model, no network).
-
-## Open
-
-- [ ] Rerun D1 with `--agent` on a fresh quota. If the first call still times out, the cause is in the request, not server load: diagnose it.
