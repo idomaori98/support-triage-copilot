@@ -38,6 +38,7 @@ export const config = {
   },
   paths: {
     tracker: env('TRACKER_DB', path.join(ROOT_DIR, 'data/tracker.db')),
+    skills: path.join(ROOT_DIR, 'skills'),
     knowledgeBase: path.join(ROOT_DIR, 'case-pack/knowledge-base'),
     accounts: path.join(ROOT_DIR, 'case-pack/mock/accounts.json'),
     evalCases: path.join(ROOT_DIR, 'case-pack/eval/development-cases.json'),

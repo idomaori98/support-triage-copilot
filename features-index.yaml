@@ -80,10 +80,10 @@ features:
 
   - id: skills
     stage: 10
-    status: planned
-    files: []
-    tests: []
-    docs: []
+    status: in_progress
+    files: [server/src/skills/loader.js, skills/]
+    tests: [server/test/skills.test.js]
+    docs: [docs/skills.md]
 
   - id: memory
     stage: 11
