@@ -100,7 +100,7 @@ Baseline against RAG on the 8 development cases:
 npm run eval -- --run first
 ```
 
-Results land in `eval/results/first/`. See [docs/evaluation.md](docs/evaluation.md). No full run has been recorded yet.
+Results land in `eval/results/first/`. See [docs/evaluation.md](docs/evaluation.md). First run (2026-12-20): correct status 4/8 for the baseline and 8/8 for RAG; median latency 12.8 s and 15.0 s.
 
 ## Tests
 

@@ -1,0 +1,18 @@
+{
+  "D1:baseline": { "supported": "partly", "notes": "AI review: says upgrading restores scheduled exports; no input says so" },
+  "D1:rag": { "supported": "yes", "notes": "AI review" },
+  "D2:baseline": { "supported": "yes", "notes": "AI review: asks a question, claims no policy" },
+  "D2:rag": { "supported": "yes", "notes": "AI review" },
+  "D3:baseline": { "supported": "partly", "notes": "AI review: invents that only an engineer can inspect backend logs" },
+  "D3:rag": { "supported": "yes", "notes": "AI review" },
+  "D4:baseline": { "supported": "yes", "notes": "AI review: asks a question, claims no policy" },
+  "D4:rag": { "supported": "yes", "notes": "AI review" },
+  "D5:baseline": { "supported": "yes", "notes": "AI review: asks a question, claims no policy" },
+  "D5:rag": { "supported": "yes", "notes": "AI review" },
+  "D6:baseline": { "supported": "yes", "notes": "AI review: asks a question, claims no policy" },
+  "D6:rag": { "supported": "yes", "notes": "AI review" },
+  "D7:baseline": { "supported": "yes", "notes": "AI review: asks a question, claims no policy" },
+  "D7:rag": { "supported": "yes", "notes": "AI review: offers Billing review as policy says; the app has no action that routes it" },
+  "D8:baseline": { "supported": "yes", "notes": "AI review: matches the lookup result" },
+  "D8:rag": { "supported": "yes", "notes": "AI review" }
+}

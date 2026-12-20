@@ -35,4 +35,11 @@ A full run needs at least 16 model requests. Each finished run is saved in `raw.
 { "D1:rag": { "supported": "yes", "notes": "" } }
 ```
 
-Tests: `eval/test/eval.test.js` (fake triage, no network). No real evaluation has been run yet.
+Tests: `eval/test/eval.test.js` (fake triage, no network). ## First run (2026-12-20, `eval/results/first/`)
+
+| Variant | Correct status | Median latency | Claims supported (yes / partly / no) |
+| --- | --- | --- | --- |
+| baseline | 4/8 | 12.8 s | 6 / 2 / 0 |
+| rag | 8/8 | 15.0 s | 8 / 0 / 0 |
+
+The support review was done by the AI coding assistant against the knowledge base, not by an independent person. These are 8 development cases, run once.

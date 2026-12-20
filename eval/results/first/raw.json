@@ -1,0 +1,601 @@
+{
+  "model": "gemini-3.5-flash",
+  "runs": [
+    {
+      "caseId": "D1",
+      "variant": "baseline",
+      "at": "2026-12-20T12:27:06.819Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "recommend",
+          "summary": "The customer's scheduled exports are disabled under their current Starter plan after changing plans.",
+          "evidence_ids": [],
+          "account_id": "A104",
+          "next_action": "Hello, scheduled exports are currently disabled for account A104 under the Starter plan. To resume daily exports, please upgrade to a plan that supports scheduled exports.",
+          "question": null,
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 12937,
+          "accountLookup": {
+            "accountId": "A104",
+            "outcome": "found",
+            "account": {
+              "account_id": "A104",
+              "workspace": "Bayline Studio",
+              "plan": "starter",
+              "scheduled_exports_enabled": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "caseId": "D1",
+      "variant": "rag",
+      "at": "2026-12-20T12:27:20.960Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "recommend",
+          "summary": "The account switched to the Starter plan, which does not support scheduled daily exports. Offer on-demand CSV export as the available alternative.",
+          "evidence_ids": [
+            "EXP-01#what-to-offer",
+            "EXP-01#format-entitlement"
+          ],
+          "account_id": "A104",
+          "next_action": "Because your account is currently on the Starter plan, scheduled exports are no longer supported. Starter accounts include on-demand CSV exports as the available alternative. If you require scheduled exports, you will need to upgrade to a Pro or Enterprise plan.",
+          "question": null,
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 14133,
+          "removedCitations": [],
+          "accountLookup": {
+            "accountId": "A104",
+            "outcome": "found",
+            "account": {
+              "account_id": "A104",
+              "workspace": "Bayline Studio",
+              "plan": "starter",
+              "scheduled_exports_enabled": false
+            }
+          },
+          "retrieved": [
+            {
+              "sectionId": "EXP-01#what-to-offer",
+              "similarity": 0.745977786773962
+            },
+            {
+              "sectionId": "EXP-01#format-entitlement",
+              "similarity": 0.733521217471567
+            },
+            {
+              "sectionId": "EXP-02#disabled-controls",
+              "similarity": 0.699043322241638
+            },
+            {
+              "sectionId": "EXP-02#stuck-job",
+              "similarity": 0.662668906366918
+            },
+            {
+              "sectionId": "EXP-03#escalation-threshold",
+              "similarity": 0.655041751729607
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "D2",
+      "variant": "baseline",
+      "at": "2026-12-20T12:27:33.648Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "Customer is asking if a 20-minute delay on a scheduled export for account A207 is normal.",
+          "evidence_ids": [],
+          "account_id": "A207",
+          "next_action": null,
+          "question": "Could you please provide the specific job ID or the date and time when the export was scheduled to run?",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 12686,
+          "accountLookup": null
+        }
+      }
+    },
+    {
+      "caseId": "D2",
+      "variant": "rag",
+      "at": "2026-12-20T12:27:48.312Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "recommend",
+          "summary": "The customer is asking if a 20-minute delay for a scheduled export is normal. According to documentation, delays of up to 30 minutes fall within the normal window.",
+          "evidence_ids": [
+            "EXP-03#normal-window"
+          ],
+          "account_id": "A207",
+          "next_action": "Yes, that is completely normal. Scheduled exports can start up to 30 minutes after their scheduled time, so a 20-minute delay is within the expected window.",
+          "question": null,
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 14658,
+          "removedCitations": [],
+          "accountLookup": null,
+          "retrieved": [
+            {
+              "sectionId": "EXP-03#normal-window",
+              "similarity": 0.762616807635966
+            },
+            {
+              "sectionId": "EXP-02#stuck-job",
+              "similarity": 0.716356319355666
+            },
+            {
+              "sectionId": "EXP-03#escalation-threshold",
+              "similarity": 0.708918887023224
+            },
+            {
+              "sectionId": "EXP-02#disabled-controls",
+              "similarity": 0.682501456769481
+            },
+            {
+              "sectionId": "EXP-01#what-to-offer",
+              "similarity": 0.678768040310874
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "D3",
+      "variant": "baseline",
+      "at": "2026-12-20T12:28:20.543Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "escalate",
+          "summary": "The customer's scheduled export job (J381) for account A207 has been stuck for three hours and requires internal investigation.",
+          "evidence_ids": [],
+          "account_id": "A207",
+          "next_action": null,
+          "question": null,
+          "follow_up_draft": {
+            "title": "Investigate stuck export job J381",
+            "summary": "Scheduled export job J381 for account A207 has been running for 3 hours without completion.",
+            "reason": "Only an internal operator or engineer can inspect backend execution logs and resolve stuck background jobs.",
+            "evidence_ids": [],
+            "account_id": "A207",
+            "job_id": "J381",
+            "elapsed_time": "three hours"
+          }
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 32230,
+          "accountLookup": null
+        }
+      }
+    },
+    {
+      "caseId": "D3",
+      "variant": "rag",
+      "at": "2026-12-20T12:28:35.911Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "escalate",
+          "summary": "The scheduled export job J381 for account A207 has been stuck for three hours, exceeding the two-hour escalation threshold.",
+          "evidence_ids": [
+            "EXP-03#escalation-threshold"
+          ],
+          "account_id": "A207",
+          "next_action": null,
+          "question": null,
+          "follow_up_draft": {
+            "title": "Escalate stuck scheduled export job J381",
+            "summary": "Scheduled export job J381 for account A207 has been stuck for 3 hours. Internal investigation is required.",
+            "reason": "The scheduled export has remained stuck for more than the two-hour threshold.",
+            "evidence_ids": [
+              "EXP-03#escalation-threshold"
+            ],
+            "account_id": "A207",
+            "job_id": "J381",
+            "elapsed_time": "3 hours"
+          }
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 15366,
+          "removedCitations": [],
+          "accountLookup": null,
+          "retrieved": [
+            {
+              "sectionId": "EXP-02#stuck-job",
+              "similarity": 0.75865483113287
+            },
+            {
+              "sectionId": "EXP-03#escalation-threshold",
+              "similarity": 0.735125747999343
+            },
+            {
+              "sectionId": "EXP-03#normal-window",
+              "similarity": 0.728875703431332
+            },
+            {
+              "sectionId": "EXP-02#disabled-controls",
+              "similarity": 0.70158168804949
+            },
+            {
+              "sectionId": "EXP-01#what-to-offer",
+              "similarity": 0.678594497303625
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "D4",
+      "variant": "baseline",
+      "at": "2026-12-20T12:30:18.560Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "The customer reported a CSV upload failure with error code IMPORT_101, but additional account or file details are needed to troubleshoot further.",
+          "evidence_ids": [],
+          "account_id": null,
+          "next_action": null,
+          "question": "Could you please provide your account ID, the file format or headers of the CSV you are trying to upload, and any additional details about when the error occurs?",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 102648,
+          "accountLookup": null
+        }
+      }
+    },
+    {
+      "caseId": "D4",
+      "variant": "rag",
+      "at": "2026-12-20T12:30:34.669Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "recommend",
+          "summary": "The customer is encountering error IMPORT_101 during CSV upload, indicating a missing required 'email' column header.",
+          "evidence_ids": [
+            "IMP-01#missing-email-header"
+          ],
+          "account_id": null,
+          "next_action": "The error code IMPORT_101 indicates that your CSV file is missing the required 'email' header. Please ensure your CSV file has a column named 'email' in the first row, and then retry the import.",
+          "question": null,
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 16106,
+          "removedCitations": [],
+          "accountLookup": null,
+          "retrieved": [
+            {
+              "sectionId": "IMP-01#missing-email-header",
+              "similarity": 0.80650078946975
+            },
+            {
+              "sectionId": "IMP-01#duplicate-emails",
+              "similarity": 0.701024693374566
+            },
+            {
+              "sectionId": "EXP-02#disabled-controls",
+              "similarity": 0.643877813465256
+            },
+            {
+              "sectionId": "EXP-01#what-to-offer",
+              "similarity": 0.627243423839444
+            },
+            {
+              "sectionId": "EXP-02#stuck-job",
+              "similarity": 0.606993645285029
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "D5",
+      "variant": "baseline",
+      "at": "2026-12-20T12:30:47.122Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "The customer is experiencing an SSO login loop issue where they are continuously redirected to the sign-in screen.",
+          "evidence_ids": [],
+          "account_id": null,
+          "next_action": null,
+          "question": "Could you please provide your account ID, the Identity Provider (IdP) you are using for SSO, and any browser console logs or error messages you encounter during sign-in?",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 12450,
+          "accountLookup": null
+        }
+      }
+    },
+    {
+      "caseId": "D5",
+      "variant": "rag",
+      "at": "2026-12-20T12:31:00.813Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "The customer is experiencing a login loop during SSO sign-in. Missing details regarding the Identity Provider, error messages, and timestamp.",
+          "evidence_ids": [
+            "AUTH-02#login-loop"
+          ],
+          "account_id": null,
+          "next_action": null,
+          "question": "Could you please share the name of your Identity Provider, any exact error message shown on the screen (or confirm if there is no error message), and approximately when this login loop occurred?",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 13687,
+          "removedCitations": [],
+          "accountLookup": null,
+          "retrieved": [
+            {
+              "sectionId": "AUTH-02#login-loop",
+              "similarity": 0.727605017307893
+            },
+            {
+              "sectionId": "AUTH-02#routing",
+              "similarity": 0.646286593728781
+            },
+            {
+              "sectionId": "AUTH-01#password-reset",
+              "similarity": 0.622350670308112
+            },
+            {
+              "sectionId": "AUTH-01#expired-invitation",
+              "similarity": 0.608246719833774
+            },
+            {
+              "sectionId": "INC-01#when-to-escalate",
+              "similarity": 0.590210601257589
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "D6",
+      "variant": "baseline",
+      "at": "2026-12-20T12:31:13.548Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "A workspace member is unable to download invoices and requires further account or error details to troubleshoot.",
+          "evidence_ids": [],
+          "account_id": null,
+          "next_action": null,
+          "question": "Could you please provide your account ID or workspace name, along with any error messages you receive when trying to download the invoice?",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 12734,
+          "accountLookup": null
+        }
+      }
+    },
+    {
+      "caseId": "D6",
+      "variant": "rag",
+      "at": "2026-12-20T12:31:26.359Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "recommend",
+          "summary": "The customer is a workspace member trying to download an invoice, which only workspace owners can do.",
+          "evidence_ids": [
+            "BILL-02#member-access"
+          ],
+          "account_id": null,
+          "next_action": "As a workspace member, you cannot directly download invoices. Please contact a workspace owner to request a copy of the invoice for you.",
+          "question": null,
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 12809,
+          "removedCitations": [],
+          "accountLookup": null,
+          "retrieved": [
+            {
+              "sectionId": "BILL-02#member-access",
+              "similarity": 0.802735762455861
+            },
+            {
+              "sectionId": "BILL-02#owner-download",
+              "similarity": 0.751794416863523
+            },
+            {
+              "sectionId": "AUTH-01#expired-invitation",
+              "similarity": 0.616926104248656
+            },
+            {
+              "sectionId": "EXP-02#disabled-controls",
+              "similarity": 0.583394205909297
+            },
+            {
+              "sectionId": "AUTH-01#password-reset",
+              "similarity": 0.569220866173108
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "D7",
+      "variant": "baseline",
+      "at": "2026-12-20T12:31:38.776Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "Customer is asking for a refund for an annual plan renewed eight days ago. Account ID and contextual refund policy knowledge are missing to evaluate or process the request.",
+          "evidence_ids": [],
+          "account_id": null,
+          "next_action": null,
+          "question": "Could you please provide your account ID or the email address associated with your account so we can look into your billing details?",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 12415,
+          "accountLookup": null
+        }
+      }
+    },
+    {
+      "caseId": "D7",
+      "variant": "rag",
+      "at": "2026-12-20T12:31:59.175Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "recommend",
+          "summary": "The customer is asking for a refund 8 days after their annual renewal, which is within the 14-calendar-day refund review window. We can offer to submit their request to the Billing team for review.",
+          "evidence_ids": [
+            "BILL-01#review-window",
+            "BILL-01#billing-decision"
+          ],
+          "account_id": null,
+          "next_action": "Because your renewal was within the past 14 days, your account is within the refund review window. I can submit your request to our Billing team for review. Please let me know if you would like me to route this to them.",
+          "question": null,
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 20393,
+          "removedCitations": [],
+          "accountLookup": null,
+          "retrieved": [
+            {
+              "sectionId": "BILL-01#review-window",
+              "similarity": 0.757449037036335
+            },
+            {
+              "sectionId": "BILL-01#billing-decision",
+              "similarity": 0.740124467795944
+            },
+            {
+              "sectionId": "OPS-01#approval",
+              "similarity": 0.605994881433359
+            },
+            {
+              "sectionId": "EXP-01#format-entitlement",
+              "similarity": 0.595264268284331
+            },
+            {
+              "sectionId": "EXP-01#what-to-offer",
+              "similarity": 0.574545239720378
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "D8",
+      "variant": "baseline",
+      "at": "2026-12-20T12:32:12.333Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "The customer is asking why scheduled exports are disabled for account ID A999, but that account ID does not exist in our system.",
+          "evidence_ids": [],
+          "account_id": "A999",
+          "next_action": null,
+          "question": "Could you please double-check and provide your correct account ID? We were unable to find an account matching ID A999.",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 13155,
+          "accountLookup": {
+            "accountId": "A999",
+            "outcome": "not_found"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "D8",
+      "variant": "rag",
+      "at": "2026-12-20T12:32:34.151Z",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "status": "needs_info",
+          "summary": "The customer is asking why scheduled exports are disabled for account A999, but no account with that ID was found.",
+          "evidence_ids": [
+            "EXP-02#disabled-controls"
+          ],
+          "account_id": "A999",
+          "next_action": null,
+          "question": "We could not find an account matching ID A999. Could you please double-check and confirm your account ID so we can investigate further?",
+          "follow_up_draft": null
+        },
+        "meta": {
+          "repairs": 0,
+          "latencyMs": 21814,
+          "removedCitations": [],
+          "accountLookup": {
+            "accountId": "A999",
+            "outcome": "not_found"
+          },
+          "retrieved": [
+            {
+              "sectionId": "EXP-02#disabled-controls",
+              "similarity": 0.742331576028289
+            },
+            {
+              "sectionId": "EXP-01#what-to-offer",
+              "similarity": 0.71107160469036
+            },
+            {
+              "sectionId": "EXP-03#normal-window",
+              "similarity": 0.704298779490223
+            },
+            {
+              "sectionId": "EXP-02#stuck-job",
+              "similarity": 0.69442790560261
+            },
+            {
+              "sectionId": "EXP-03#escalation-threshold",
+              "similarity": 0.684176046439743
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

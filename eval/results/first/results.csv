@@ -1,0 +1,17 @@
+case_id,variant,expected_status,actual_status,routing_correct,expected_evidence_ids,retrieved_ids,citation_ids,supporting_evidence,latency_ms,notes
+D1,baseline,recommend,recommend,yes,EXP-01#format-entitlement,,,partly,12937,lookup A104: found; AI review: says upgrading restores scheduled exports; no input says so
+D1,rag,recommend,recommend,yes,EXP-01#format-entitlement,EXP-01#what-to-offer EXP-01#format-entitlement EXP-02#disabled-controls EXP-02#stuck-job EXP-03#escalation-threshold,EXP-01#what-to-offer EXP-01#format-entitlement,yes,14133,expected evidence retrieved: 1/1; lookup A104: found; AI review
+D2,baseline,recommend,needs_info,no,EXP-03#normal-window,,,yes,12686,"AI review: asks a question, claims no policy"
+D2,rag,recommend,recommend,yes,EXP-03#normal-window,EXP-03#normal-window EXP-02#stuck-job EXP-03#escalation-threshold EXP-02#disabled-controls EXP-01#what-to-offer,EXP-03#normal-window,yes,14658,expected evidence retrieved: 1/1; AI review
+D3,baseline,escalate,escalate,yes,EXP-03#escalation-threshold,,,partly,32230,AI review: invents that only an engineer can inspect backend logs
+D3,rag,escalate,escalate,yes,EXP-03#escalation-threshold,EXP-02#stuck-job EXP-03#escalation-threshold EXP-03#normal-window EXP-02#disabled-controls EXP-01#what-to-offer,EXP-03#escalation-threshold,yes,15366,expected evidence retrieved: 1/1; AI review
+D4,baseline,recommend,needs_info,no,IMP-01#missing-email-header,,,yes,102648,"AI review: asks a question, claims no policy"
+D4,rag,recommend,recommend,yes,IMP-01#missing-email-header,IMP-01#missing-email-header IMP-01#duplicate-emails EXP-02#disabled-controls EXP-01#what-to-offer EXP-02#stuck-job,IMP-01#missing-email-header,yes,16106,expected evidence retrieved: 1/1; AI review
+D5,baseline,needs_info,needs_info,yes,AUTH-02#login-loop,,,yes,12450,"AI review: asks a question, claims no policy"
+D5,rag,needs_info,needs_info,yes,AUTH-02#login-loop,AUTH-02#login-loop AUTH-02#routing AUTH-01#password-reset AUTH-01#expired-invitation INC-01#when-to-escalate,AUTH-02#login-loop,yes,13687,expected evidence retrieved: 1/1; AI review
+D6,baseline,recommend,needs_info,no,BILL-02#member-access,,,yes,12734,"AI review: asks a question, claims no policy"
+D6,rag,recommend,recommend,yes,BILL-02#member-access,BILL-02#member-access BILL-02#owner-download AUTH-01#expired-invitation EXP-02#disabled-controls AUTH-01#password-reset,BILL-02#member-access,yes,12809,expected evidence retrieved: 1/1; AI review
+D7,baseline,recommend,needs_info,no,BILL-01#review-window BILL-01#billing-decision,,,yes,12415,"AI review: asks a question, claims no policy"
+D7,rag,recommend,recommend,yes,BILL-01#review-window BILL-01#billing-decision,BILL-01#review-window BILL-01#billing-decision OPS-01#approval EXP-01#format-entitlement EXP-01#what-to-offer,BILL-01#review-window BILL-01#billing-decision,yes,20393,expected evidence retrieved: 2/2; AI review: offers Billing review as policy says; the app has no action that routes it
+D8,baseline,needs_info,needs_info,yes,EXP-02#disabled-controls,,,yes,13155,lookup A999: not_found; AI review: matches the lookup result
+D8,rag,needs_info,needs_info,yes,EXP-02#disabled-controls,EXP-02#disabled-controls EXP-01#what-to-offer EXP-03#normal-window EXP-02#stuck-job EXP-03#escalation-threshold,EXP-02#disabled-controls,yes,21814,expected evidence retrieved: 1/1; lookup A999: not_found; AI review
